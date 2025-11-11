@@ -348,3 +348,127 @@ html, body, #root {
   .signup-card { padding: 14px; }
   .signup-card h2 { font-size: 1.2rem; }
 }
+
+/* -------- DASHBOARD LAYOUT (refined) -------- */
+
+.dash-topbar {
+  height: 68px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+}
+
+.dash-brand { display: flex; align-items: center; gap: 10px; }
+.dash-logo  { width: 44px; height: 44px; border-radius: 10px; }
+.dash-title { font-size: 24px; font-weight: 800; color: #1a1f24; }
+
+.dashboard-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 120px;
+  gap: 40px;
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Welcome Tile */
+.welcome-card {
+  width: 520px;
+  padding: 32px;
+}
+
+.welcome-card h1 {
+  font-size: 42px;
+  font-weight: 800;
+  color: #1a1f24;
+  margin: 0 0 20px 0;
+}
+
+.welcome-card p {
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 24px;
+}
+
+.add-product-btn {
+  background: linear-gradient(180deg, #38a23f 0%, #238c2c 100%);
+  color: white;
+  padding: 14px 26px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.35);
+}
+.add-product-btn:hover { transform: scale(1.02); }
+
+/* Profile Tile */
+.profile-card {
+  width: 380px;
+  padding: 28px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #d9f1dd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2d7a35;
+}
+
+.profile-info-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.profile-info-role {
+  font-size: 14px;
+  color: #555;
+}
+
+.stat-box {
+  background: #f4f8f3;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.stat-title { font-size: 16px; color: #333; }
+.stat-value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+
+/* Responsive tweak */
+@media (max-width: 980px) {
+  .dashboard-wrapper {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 96px;
+  }
+  .welcome-card, .profile-card {
+    width: min(640px, 92%);
+  }
+}
