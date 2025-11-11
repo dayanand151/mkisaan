@@ -1,5 +1,3 @@
-// DashBoard Implementation ======================================================
-
 import React, { useState } from "react";
 import bgImage from "./assets/mkisaan.jpg";
 import logo from "./assets/mkisaan_logo.jpg";
@@ -62,7 +60,7 @@ function App(): JSX.Element {
       setMobile("");
       setLoginOtp("");
       setLoginOtpSent(false);
-      setPage("dashboard"); // ✅ redirect
+      setPage("dashboard"); // ✅ redirect after login
     } catch (err) {
       console.error(err);
       alert("Verify OTP failed");
@@ -75,7 +73,8 @@ function App(): JSX.Element {
   if (page === "signup")
     return <Signup onBack={() => setPage("home")} onSuccess={() => setPage("dashboard")} />;
 
-  if (page === "dashboard") return <Dashboard onAddProduct={() => alert("Hook to create-product")} />;
+  if (page === "dashboard")
+    return <Dashboard />;
 
   // ---- Home
   return (
@@ -202,4 +201,3 @@ function App(): JSX.Element {
 }
 
 export default App;
-

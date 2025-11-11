@@ -1,97 +1,110 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import logo from "../assets/mkisaan_logo.jpg";
 
-type User = {
+interface User {
   firstName?: string;
   lastName?: string;
-  role?: string;
   mobile?: string;
+  role?: string;
   email?: string;
-};
+  lastLogin?: string;
+}
 
-type Props = {
-  onAddProduct?: () => void; // optional callback to open create-product flow later
-};
+const Dashboard: React.FC = () => {
+  const [user, setUser] = useState<User | null>(null);
 
-export default function Dashboard({ onAddProduct }: Props) {
-  const user: User = (() => {
-    try {
-      return JSON.parse(localStorage.getItem("mk_user") || "{}");
-    } catch {
-      return {};
-    }
-  })();
-
-  const fullName =
-    [user.firstName, user.lastName].filter(Boolean).join(" ") || "User";
-
-  const lastLogin =
-    localStorage.getItem("mk_last_login") || new Date().toLocaleString();
+  useEffect(() => {
+    const data = localStorage.getItem("mk_user");
+    if (data) setUser(JSON.parse(data));
+  }, []);
 
   const initial =
-    fullName && fullName.trim().length > 0
-      ? fullName.trim().charAt(0).toUpperCase()
-      : "U";
-
-  const handleAddProduct = () => {
-    if (onAddProduct) return onAddProduct();
-    alert("Add Product: hook this to your create-product flow.");
-  };
+    (user?.firstName || user?.lastName || "U").trim().charAt(0).toUpperCase();
 
   return (
-    <div className="dash-page" style={{ minHeight: "100vh", background: "#e7f0e9" }}>
-      {/* Top brand bar */}
-      <header className="dash-topbar">
-        <div className="dash-brand">
-          <img src={logo} alt="mkisaan logo" className="dash-logo" />
-          <span className="dash-title">mkisaan</span>
+    <div className="dashboard-container">
+      {/* Pink header strip */}
+      <header className="dashboard-header">
+        <div className="logo-section">
+          <img src={logo} alt="mkisaan logo" className="logo-img" />
+          <span className="logo-text">mkisaan</span>
         </div>
       </header>
 
-      {/* Main two-column layout */}
+      {/* Main (two column grid, left-centered vertically) */}
       <div className="dashboard-wrapper">
-        {/* Welcome tile (center-left, bold) */}
-        <section className="welcome-card card">
-          <h1>Welcome to Mkisaan</h1>
-          <p>Create a new product listing and reach traders quickly.</p>
-          <button className="add-product-btn" onClick={handleAddProduct}>
+        {/* Welcome tile */}
+        <section className="welcome-tile">
+          <h1 className="welcome-title">Welcome to Mkisaan</h1>
+          <p className="welcome-sub">
+            Create a new product listing and reach traders quickly.
+          </p>
+          <button className="add-product-btn" onClick={() => alert("TODO: Add Product flow")}>
             + Add Product
           </button>
         </section>
 
-        {/* Profile tile (right) */}
-        <aside className="profile-card card">
+        {/* Profile tile */}
+        <aside className="profile-card">
           <div className="profile-header">
-            <div className="profile-avatar" aria-hidden="true">
-              {initial}
-            </div>
-            <div>
-              <div className="profile-info-name">{fullName}</div>
-              <div className="profile-info-role">
-                Role: {user.role ? capitalize(user.role) : "—"}
-              </div>
-              {user.mobile && (
-                <div className="profile-info-role">Mobile: {user.mobile}</div>
+            <div className="profile-avatar">{initial}</div>
+            <div className="profile-info">
+              <h2 className="profile-name">
+                {(user?.firstName || "") + " " + (user?.lastName || "")}
+              </h2>
+
+              {user?.role && (
+                <span className="role-badge">
+                  {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
+                </span>
               )}
+
+              {user?.mobile && <p className="profile-mobile">📱 {user.mobile}</p>}
+              {user?.email && <p className="profile-email">✉️ {user.email}</p>}
+
+              <p className="profile-meta">
+                Member since: {user?.lastLogin || localStorage.getItem("mk_last_login") || "—"}
+              </p>
             </div>
           </div>
 
-          <div className="stat-box">
-            <div className="stat-title">Active listings</div>
-            <div className="stat-value">3</div>
+          {/* stats grid */}
+          <div className="stats-grid">
+            <div className="stat-card">
+              <div className="stat-title">Active listings</div>
+              <div className="stat-value">3</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-title">Pending inquiries</div>
+              <div className="stat-value">5</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-title">Total products</div>
+              <div className="stat-value">8</div>
+            </div>
           </div>
 
-          <div className="stat-box">
-            <div className="stat-title">Last login</div>
-            <div className="stat-value">{lastLogin}</div>
+          {/* last login */}
+          <div className="profile-stat">
+            <p className="stat-title">Last login</p>
+            <p className="stat-value">
+              {user?.lastLogin || localStorage.getItem("mk_last_login") || "—"}
+            </p>
+          </div>
+
+          {/* actions */}
+          <div className="profile-actions">
+            <button className="btn-outline-small" onClick={() => alert("Edit profile")}>
+              Edit profile
+            </button>
+            <button className="btn-outline-small" onClick={() => alert("View products")}>
+              View products
+            </button>
           </div>
         </aside>
       </div>
     </div>
   );
-}
+};
 
-function capitalize(s?: string) {
-  if (!s || s.length === 0) return s || "";
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
+export default Dashboard;

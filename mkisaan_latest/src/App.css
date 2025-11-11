@@ -1,474 +1,262 @@
 /* =========================
-   App.css - mkisaan frontend styles (updated for signup responsiveness)
+   Base Reset & Typography
    ========================= */
-
-/* Reset and base styles */
-html, body, #root {
-  height: 100%;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-/* Ensure all elements use border-box */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-/* -------------------------
-   Hero Background
-   ------------------------- */
-.app-background {
-  width: 100vw;
-  height: 100vh;
-  position: relative;
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  background-color: #6aa84f;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-
-/* Mobile version */
-@media (max-width: 768px) {
-  .app-background {
-    background-size: contain;
-    background-position: center top;
+   html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    box-sizing: border-box;
   }
-}
-
-/* -------------------------
-   Header / Logo
-   ------------------------- */
-.app-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 20px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  z-index: 30;
-}
-
-.logo-section {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.logo-img {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-  border-radius: 14px;
-  background-color: #fff;
-  padding: 8px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-}
-
-.logo-text {
-  font-size: 40px;
-  font-weight: 700;
-  color: #1a1f24;
-  letter-spacing: -0.6px;
-}
-
-/* -------------------------
-   Hero Text + Buttons
-   ------------------------- */
-.hero-text {
-  position: absolute;
-  left: 7%;
-  top: 46%;
-  transform: translateY(-50%);
-  max-width: 44%;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  z-index: 10;
-}
-
-.hero-text h1 {
-  margin: 0;
-  color: #fff;
-  font-size: 3.4rem;
-  line-height: 1.02;
-  font-weight: 700;
-  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-/* Hero buttons (side by side) */
-.hero-buttons {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  margin-top: 4px;
-}
-
-/* -------------------------
-   Buttons - Unified Design
-   ------------------------- */
-   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 140px;
-    padding: 12px 24px;
-    border-radius: 14px;
-    font-weight: 600;
-    font-size: 18px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    user-select: none;
-    border: none;
-    background: #ffffff;
-    color: #111;
+  *, *::before, *::after { box-sizing: border-box; }
+  
+  /* =========================
+     Home Background & Header
+     ========================= */
+  .app-background {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-color: #6aa84f;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  @media (max-width: 768px) {
+    .app-background { background-size: contain; background-position: center top; }
+  }
+  
+  .app-header {
+    position: absolute;
+    top: 0; left: 0; width: 100%;
+    padding: 20px 28px;
+    display: flex; align-items: center; justify-content: flex-start;
+    z-index: 30;
+  }
+  .logo-section { display: inline-flex; align-items: center; gap: 14px; }
+  .logo-img {
+    width: 56px; height: 56px; object-fit: contain;
+    border-radius: 14px; background-color: #fff; padding: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+  .logo-text { font-size: 40px; font-weight: 700; color: #1a1f24; letter-spacing: -0.6px; }
+  
+  /* =========================
+     Home Hero
+     ========================= */
+  .hero-text {
+    position: absolute; left: 7%; top: 46%; transform: translateY(-50%);
+    max-width: 44%;
+    display: flex; flex-direction: column; gap: 28px; z-index: 10;
+  }
+  .hero-text h1 {
+    margin: 0; color: #fff; font-size: 3.4rem; line-height: 1.02; font-weight: 700;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .hero-buttons { display: flex; gap: 18px; align-items: center; margin-top: 4px; }
+  
+  /* =========================
+     Buttons (Unified)
+     ========================= */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 140px; padding: 12px 24px; border-radius: 14px;
+    font-weight: 600; font-size: 18px; cursor: pointer; transition: all 0.25s ease;
+    user-select: none; border: none; background: #ffffff; color: #111;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
   }
-  
-  /* Outlined (used for cancel, back etc.) */
   .btn-outline {
-    background: transparent;
-    border: 2px solid rgba(0, 0, 0, 0.08);
-    color: #111;
+    background: transparent; border: 2px solid rgba(0,0,0,0.08); color: #111;
   }
-  
-  /* ✅ Green hover/focus/active behavior for all button types */
-  .btn:hover,
-  .btn:focus,
-  .btn:active,
-  .btn-outline:hover,
-  .btn-outline:focus,
-  .btn-outline:active {
+  .btn:hover, .btn:focus, .btn:active,
+  .btn-outline:hover, .btn-outline:focus, .btn-outline:active {
     background: linear-gradient(180deg, #38a23f 0%, #238c2c 100%);
-    color: #fff !important;
-    transform: translateY(-2px);
+    color: #fff !important; transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(46, 125, 50, 0.35);
     border: none !important;
   }
-  
-  /* Pressed (active) state - slightly darker */
-  .btn:active,
-  .btn-outline:active {
+  .btn:active, .btn-outline:active {
     transform: translateY(0);
     background: linear-gradient(180deg, #2c9a3a 0%, #1f7a29 100%);
     box-shadow: 0 4px 10px rgba(46, 125, 50, 0.25);
   }
+  .btn:focus-visible { outline: 3px solid rgba(46, 125, 50, 0.25); outline-offset: 3px; }
   
-  /* Focus ring for accessibility */
-  .btn:focus-visible {
-    outline: 3px solid rgba(46, 125, 50, 0.25);
-    outline-offset: 3px;
+  /* =========================
+     Login Modal
+     ========================= */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(6,10,6,0.55);
+    display: flex; align-items: center; justify-content: center; z-index: 1200; padding: 20px;
   }
-
-/* -------------------------
-   Modal (Login)
-   ------------------------- */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(6, 10, 6, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1200;
-  padding: 20px;
-}
-
-.modal-card {
-  width: 90%;
-  max-width: 420px;
-  background: #fff;
-  border-radius: 14px;
-  padding: 20px;
-  box-sizing: border-box;
-  box-shadow: 0 20px 40px rgba(6, 10, 6, 0.35);
-  color: #111;
-}
-
-.modal-card h2 {
-  margin: 0 0 8px;
-}
-
-.muted {
-  color: #666;
-  font-size: 0.95rem;
-  margin-bottom: 12px;
-}
-
-/* Inputs in modal */
-.login-form .input-label {
-  display: block;
-  margin-bottom: 12px;
-  font-weight: 600;
-  color: #333;
-}
-
-.login-form input[type="tel"],
-.login-form input[type="text"],
-.login-form input[type="email"] {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-  margin-top: 6px;
-  font-size: 1rem;
-  background: #fff;
-  box-sizing: border-box;
-}
-
-/* Modal actions */
-.modal-actions {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-/* -------------------------
-   Signup Page Card (centered + responsive)
-   ------------------------- */
-
-/* center horizontally and vertically but keep hero background visible */
-.signup-card-wrap {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;        /* vertical center */
-  justify-content: center;    /* horizontal center */
-  padding: 24px;
-  pointer-events: auto;
-  z-index: 20;
-}
-
-/* card sizing: responsive width, capped height, scroll inside if needed */
-.signup-card {
-  width: 520px;
-  max-width: calc(100% - 48px);
-  background: rgba(255, 255, 255, 0.98);
-  padding: 20px;
-  border-radius: 14px;
-  box-shadow: 0 18px 40px rgba(6, 10, 6, 0.25);
-  color: #111;
-
-  /* New: constrain height so it never goes off screen and enable scrolling */
-  max-height: calc(100vh - 80px);
-  overflow: auto;
-}
-
-/* reduce inner spacing for readability */
-.signup-card h2 {
-  margin-top: 0;
-  margin-bottom: 8px;
-  font-size: 1.6rem;
-}
-
-/* two-column for first/last name - collapses on small widths */
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-/* labels and inputs */
-.signup-form label {
-  display: block;
-  margin-top: 10px;
-  font-weight: 600;
-  color: #333;
-}
-
-.signup-form input,
-.signup-form select {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-  margin-top: 6px;
-  font-size: 0.98rem;
-  box-sizing: border-box;
-}
-
-/* action buttons alignment inside signup card */
-.signup-card .modal-actions {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 18px;
-}
-
-/* ensure the back/create buttons have consistent shape */
-.signup-card .btn {
-  min-width: 140px;
-  padding: 12px 22px;
-}
-
-/* -------------------------
-   Responsive behavior
-   ------------------------- */
-@media (max-width: 900px) {
-  .hero-text { max-width: 56%; left: 6%; }
-  .logo-text { font-size: 36px; }
-  .hero-text h1 { font-size: 2.6rem; }
-  .signup-card { width: 480px; }
-}
-
-@media (max-width: 700px) {
-  /* collapse two-column into one */
-  .grid-2 {
-    grid-template-columns: 1fr;
+  .modal-card {
+    width: 90%; max-width: 420px; background: #fff; border-radius: 14px; padding: 20px;
+    box-sizing: border-box; box-shadow: 0 20px 40px rgba(6,10,6,0.35); color: #111;
   }
-
-  .hero-text { display: none; } /* hide hero text on narrow devices while signing up */
-  .app-header { padding: 14px 16px; }
-
+  .modal-card h2 { margin: 0 0 8px; }
+  .muted { color: #666; font-size: 0.95rem; margin-bottom: 12px; }
+  .login-form .input-label { display: block; margin-bottom: 12px; font-weight: 600; color: #333; }
+  .login-form input[type="tel"], .login-form input[type="text"], .login-form input[type="email"] {
+    display: block; width: 100%; max-width: 100%; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid #ddd; margin-top: 6px; font-size: 1rem; background: #fff; box-sizing: border-box;
+  }
+  .modal-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  
+  /* =========================
+     Signup Card (centered)
+     ========================= */
+  .signup-card-wrap {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+    pointer-events: auto; z-index: 20;
+  }
   .signup-card {
-    width: 92%;
-    padding: 16px;
-    max-height: calc(100vh - 48px);
+    width: 520px; max-width: calc(100% - 48px);
+    background: rgba(255, 255, 255, 0.98);
+    padding: 20px; border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(6, 10, 6, 0.25); color: #111;
+    max-height: calc(100vh - 80px); overflow: auto;
   }
-
-  .btn { min-width: 120px; font-size: 15px; padding: 10px 14px; border-radius: 12px; }
-}
-
-@media (max-width: 420px) {
-  .logo-img { width: 44px; height: 44px; padding: 6px; border-radius: 10px; }
-  .logo-text { font-size: 22px; }
-  .signup-card { padding: 14px; }
-  .signup-card h2 { font-size: 1.2rem; }
-}
-
-/* -------- DASHBOARD LAYOUT (refined) -------- */
-
-.dash-topbar {
-  height: 68px;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid rgba(0,0,0,0.06);
-  background: rgba(255,255,255,0.85);
-  backdrop-filter: blur(6px);
-}
-
-.dash-brand { display: flex; align-items: center; gap: 10px; }
-.dash-logo  { width: 44px; height: 44px; border-radius: 10px; }
-.dash-title { font-size: 24px; font-weight: 800; color: #1a1f24; }
-
-.dashboard-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding-top: 120px;
-  gap: 40px;
-  width: 100%;
-  padding-left: 16px;
-  padding-right: 16px;
-}
-
-.card {
-  background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.12);
-}
-
-/* Welcome Tile */
-.welcome-card {
-  width: 520px;
-  padding: 32px;
-}
-
-.welcome-card h1 {
-  font-size: 42px;
-  font-weight: 800;
-  color: #1a1f24;
-  margin: 0 0 20px 0;
-}
-
-.welcome-card p {
-  font-size: 16px;
-  color: #444;
-  margin-bottom: 24px;
-}
-
-.add-product-btn {
-  background: linear-gradient(180deg, #38a23f 0%, #238c2c 100%);
-  color: white;
-  padding: 14px 26px;
-  font-size: 18px;
-  border-radius: 14px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.35);
-}
-.add-product-btn:hover { transform: scale(1.02); }
-
-/* Profile Tile */
-.profile-card {
-  width: 380px;
-  padding: 28px;
-}
-
-.profile-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.profile-avatar {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #d9f1dd;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  font-weight: 700;
-  color: #2d7a35;
-}
-
-.profile-info-name {
-  font-size: 22px;
-  font-weight: 700;
-  color: #111;
-}
-
-.profile-info-role {
-  font-size: 14px;
-  color: #555;
-}
-
-.stat-box {
-  background: #f4f8f3;
-  padding: 14px;
-  border-radius: 12px;
-  margin-top: 12px;
-}
-
-.stat-title { font-size: 16px; color: #333; }
-.stat-value { font-size: 22px; font-weight: 700; margin-top: 4px; }
-
-/* Responsive tweak */
-@media (max-width: 980px) {
-  .dashboard-wrapper {
-    flex-direction: column;
+  .signup-card h2 { margin-top: 0; margin-bottom: 8px; font-size: 1.6rem; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .signup-form label { display: block; margin-top: 10px; font-weight: 600; color: #333; }
+  .signup-form input, .signup-form select {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #ddd;
+    margin-top: 6px; font-size: 0.98rem; box-sizing: border-box;
+  }
+  .signup-card .modal-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; }
+  .signup-card .btn { min-width: 140px; padding: 12px 22px; }
+  
+  /* Responsive tweaks for Home/Signup */
+  @media (max-width: 900px) {
+    .hero-text { max-width: 56%; left: 6%; }
+    .logo-text { font-size: 36px; }
+    .hero-text h1 { font-size: 2.6rem; }
+    .signup-card { width: 480px; }
+  }
+  @media (max-width: 700px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero-text { display: none; }
+    .app-header { padding: 14px 16px; }
+    .signup-card { width: 92%; padding: 16px; max-height: calc(100vh - 48px); }
+    .btn { min-width: 120px; font-size: 15px; padding: 10px 14px; border-radius: 12px; }
+  }
+  @media (max-width: 420px) {
+    .logo-img { width: 44px; height: 44px; padding: 6px; border-radius: 10px; }
+    .logo-text { font-size: 22px; }
+    .signup-card { padding: 14px; }
+    .signup-card h2 { font-size: 1.2rem; }
+  }
+  
+  /* =========================
+     DASHBOARD (pink header, left-centered grid)
+     ========================= */
+  .dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+    background: #e6f1e8; /* soft green */
+    overflow-y: auto;
+  }
+  
+  /* Pink header strip */
+  .dashboard-header {
+    width: 100%;
+    height: 64px;
+    background: #ff758f; /* reddish-pink */
+    display: flex;
     align-items: center;
-    padding-top: 96px;
+    padding: 0 28px;
+    position: fixed;
+    top: 0; left: 0; z-index: 2000;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
   }
-  .welcome-card, .profile-card {
-    width: min(640px, 92%);
+  .dashboard-header .logo-section { display: flex; align-items: center; gap: 12px; }
+  .dashboard-header .logo-img {
+    width: 48px; height: 48px; border-radius: 12px; background: #fff; padding: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
   }
-}
+  .dashboard-header .logo-text { color: #fff; font-size: 30px; font-weight: 700; letter-spacing: -0.3px; }
+  
+  /* Two column grid, vertically centered, left column larger */
+  .dashboard-wrapper {
+    padding-top: 110px;               /* clear fixed header */
+    max-width: 1200px; margin: 0 auto;
+    min-height: calc(100vh - 110px);
+    display: grid; grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px; align-items: center;
+    padding-left: 24px; padding-right: 24px;
+  }
+  @media (max-width: 980px) {
+    .dashboard-wrapper {
+      grid-template-columns: 1fr; align-items: start; min-height: auto; padding-top: 96px;
+    }
+  }
+  
+  /* Welcome tile */
+  .welcome-tile {
+    width: 100%;
+    background: #fff;
+    padding: 36px 40px;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+  }
+  .welcome-title { font-size: 40px; font-weight: 800; color: #1a1a1a; margin: 0 0 10px; }
+  .welcome-sub { font-size: 16px; color: #555; margin-bottom: 22px; }
+  .add-product-btn {
+    background: #2e8b3e; color: white; border: none;
+    padding: 14px 28px; font-size: 18px; font-weight: 600; border-radius: 12px; cursor: pointer;
+    transition: all 0.2s ease; box-shadow: 0 8px 20px rgba(46,125,50,0.3);
+  }
+  .add-product-btn:hover { background: #1f6c2d; transform: translateY(-2px); }
+  
+  /* Profile tile */
+  .profile-card {
+    width: 100%;
+    background: #fff; padding: 28px; border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+  }
+  .profile-header { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+  .profile-avatar {
+    width: 60px; height: 60px; border-radius: 50%; background: #c5ecc8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 700; color: #2f7d32;
+  }
+  .profile-name { margin: 0; font-size: 20px; font-weight: 700; }
+  .profile-role, .profile-mobile { margin: 2px 0; font-size: 14px; color: #555; }
+  
+  /* Role badge & extra info */
+  .role-badge {
+    display: inline-block; margin-top: 4px; padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: #1f6c2d; background: #e8f6ea; border: 1px solid #cfead4;
+  }
+  .profile-email, .profile-meta { margin: 2px 0; font-size: 13px; color: #566; }
+  
+  /* Stats grid */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 6px;
+  }
+  .stat-card {
+    background: #f4faf4; border-radius: 12px; padding: 12px; border: 1px solid #e4efe5;
+  }
+  .stat-card .stat-title { font-size: 13px; color: #576; margin: 0 0 4px; }
+  .stat-card .stat-value { font-weight: 800; font-size: 18px; color: #102015; margin: 0; }
+  
+  /* Last login box reused */
+  .profile-stat { background: #f4faf4; padding: 12px 16px; border-radius: 12px; margin-top: 10px; }
+  .stat-title { font-size: 14px; color: #444; margin: 0 0 4px; }
+  .stat-value { font-size: 18px; font-weight: 700; margin: 0; }
+  
+  /* Profile actions */
+  .profile-actions { display: flex; gap: 10px; margin-top: 10px; }
+  .btn-outline-small {
+    background: #fff; border: 1px solid #d9e7dc; border-radius: 10px; padding: 8px 12px;
+    font-size: 14px; font-weight: 600; color: #255f32; cursor: pointer; transition: all .2s ease;
+  }
+  .btn-outline-small:hover { background: #eaf6ee; transform: translateY(-1px); box-shadow: 0 6px 14px rgba(0,0,0,.06); }
